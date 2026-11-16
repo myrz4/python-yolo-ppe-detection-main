@@ -7,6 +7,8 @@ __pycache__/
 build/
 develop-eggs/
 dist/
+PPE_Detection/
+PPE_Detection_backup_*/
 downloads/
 eggs/
 .eggs/
@@ -35,6 +37,7 @@ env/
 .DS_Store
 
 # Project specific
+dataset_raw/
 data/ppe_detection.db
 data/violations/
 models/*.pt
