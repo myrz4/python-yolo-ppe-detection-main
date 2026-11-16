@@ -44,11 +44,11 @@ def main():
     model = YOLO(MODEL_PATH)
 
     # Connect to RTSP stream
-    print("Connecting to RTSP stream...")
+    print(f"Connecting to RTSP stream: {RTSP_URL}")
     cap = connect_to_stream(RTSP_URL, RTSP_TIMEOUT)
 
     if not cap.isOpened():
-        print("Error: Cannot connect to RTSP stream")
+        print(f"Error: Cannot connect to RTSP stream {RTSP_URL}")
         print("Please check:")
         print("  - RTSP URL format")
         print("  - Username and password")

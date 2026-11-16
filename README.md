@@ -117,60 +117,6 @@ interactive folder selection.
 
 ## Scripts Overview
 
-### Home screen and desktop builds
-
-Run `python ppe_launcher.py` from the project environment to open the home
-screen. It offers all detection scripts, the reports dashboard, and dataset
-capture. Close the selected mode to return to the menu. Only one mode can run
-at a time, so camera access is released before starting another. The basic
-RTSP mode prompts for its stream URL. Output from the last mode is displayed
-in the home screen and saved to `data/launcher.log`.
-
-The detection scripts retain their existing settings. In particular, Telegram
-and email credentials and the video source for the GUI modes still need to be
-configured in the respective scripts before building; do not distribute a
-build containing credentials. The strict and specific-PPE options remain
-available in the detection GUIs. Dataset capture starts with its normal
-defaults; its preview controls are described above.
-
-#### Windows application
-
-From the project directory and its virtual environment:
-
-```powershell
-python -m pip install -r requirements-build.txt
-python -m PyInstaller --distpath . PPE_Detection.spec
-```
-
-Open `PPE_Detection/PPE_Detection.exe`. Keep `models/best.pt`, `data/`, and
-`dataset_raw/` in the project directory **next to**, not inside, the
-`PPE_Detection` application folder. The executable uses that parent directory
-regardless of the current working directory. To distribute the app, provide
-the application folder and the trained model in the same layout; the data and
-dataset folders are created as needed. The dashboard needs a database created
-by a logging detection mode.
-
-After building, verify the packaged TorchVision operator and a real prediction
-with `PPE_Detection/PPE_Detection.exe --check-inference`. Check the process
-exit code and `data/inference-check.log` for the result. This check uses a
-synthetic image and does not require a camera.
-
-For updates, edit and test the source, then rebuild. Replace the application
-folder only; do not replace the adjacent model, database, violation images or
-captured datasets unless intentionally updating them. Back up `data/` before
-an update, especially when database changes are involved. PyInstaller may ask
-before replacing an existing build folder.
-
-#### Raspberry Pi 5
-
-The Windows executable cannot run on Raspberry Pi OS. On the Pi, use a 64-bit
-desktop OS, install compatible dependencies in a virtual environment, and run
-`python ppe_launcher.py` from the project. A desktop shortcut can invoke that
-environment's Python and this script. If a standalone Pi build is needed, run
-PyInstaller on the Pi using the same spec and folder layout. Verify the camera,
-audio, model, and every needed mode on the actual device; Python and package
-compatibility and inference performance depend on the Pi environment.
-
 ### 1. Basic Detection Scripts
 
 #### `01_webcam_ppe_detection.py`
